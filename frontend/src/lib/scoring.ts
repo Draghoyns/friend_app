@@ -5,6 +5,7 @@ import { daysBetween, today } from './dates'
 export const PALETTE = ['#38bdf8', '#ec4899', '#a78bfa', '#34d399', '#f59e0b', '#f43f5e', '#22d3ee', '#fb923c']
 
 export const DEFAULT_TIERS: Tier[] = [
+  { id: 'date',         name: 'Date',           intervalDays:  14, color: '#ec4899', builtin: true },
   { id: 'inner',        name: 'Inner circle',   intervalDays:  30, color: '#f43f5e', builtin: true },
   { id: 'close',        name: 'Close friend',   intervalDays:  60, color: '#f59e0b', builtin: true },
   { id: 'good',         name: 'Good friend',    intervalDays: 120, color: '#38bdf8', builtin: true },

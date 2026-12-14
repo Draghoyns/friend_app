@@ -24,6 +24,7 @@ type Modal =
   | { kind: 'edit';   friend: Friend }
   | { kind: 'new';    draft?: Partial<FriendCreate> }
   | { kind: 'log';    friend?: Friend }
+  | { kind: 'meetup'; friend: Friend; meetupId: number }
   | { kind: 'import' }
   | null
 
@@ -47,6 +48,7 @@ export default function App() {
     openEdit:   (f: Friend) => setModal({ kind: 'edit',   friend: f }),
     openNew:    (draft?: Partial<FriendCreate>) => setModal({ kind: 'new', draft }),
     openLog:    (f?: Friend) => setModal({ kind: 'log', friend: f }),
+    openEditMeetup: (f: Friend, meetupId: number) => setModal({ kind: 'meetup', friend: f, meetupId }),
     openImport: () => setModal({ kind: 'import' }),
   }
 
@@ -145,6 +147,7 @@ export default function App() {
             onClose={() => setModal(null)}
             onEdit={ui.openEdit}
             onLog={ui.openLog}
+            onEditMeetup={ui.openEditMeetup}
           />
         )}
         {modal?.kind === 'edit' && openFriend && (
@@ -155,6 +158,9 @@ export default function App() {
         )}
         {modal?.kind === 'log' && (
           <LogMeetupModal friend={openFriend ?? undefined} onClose={() => setModal(null)} />
+        )}
+        {modal?.kind === 'meetup' && openFriend && (
+          <LogMeetupModal friend={openFriend} meetupId={modal.meetupId} onClose={() => setModal(null)} />
         )}
         {modal?.kind === 'import' && (
           <ContactImportModal

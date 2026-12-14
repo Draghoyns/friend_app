@@ -130,7 +130,7 @@ export default function FriendModal({ friend, draft, onClose }: Props) {
               </button>
             ) : (
               <button onClick={() => setConfirmDelete(true)} className="btn-ghost !text-rose-400">
-                <Trash2 size={15} />
+                <Trash2 size={15} /> Delete
               </button>
             )
           ) : <span />}

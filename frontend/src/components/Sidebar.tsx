@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react'
 import {
-  Bell, BellOff, Check, Download, Eye, EyeOff, Gauge, Moon, Plus, RefreshCw, Sun, Trash2, Upload, X,
+  Bell, BellOff, Check, Download, Gauge, Moon, Plus, RefreshCw, Sun, Trash2, Upload, X,
 } from 'lucide-react'
 import { useStore } from '@/store/useStore'
 import { humanDuration } from '@/lib/dates'
@@ -307,14 +307,7 @@ export default function Sidebar() {
         {/* ── Data ──────────────────────────────────────────────────────── */}
         <section>
           <h3 className="text-[11px] uppercase tracking-wider text-slate-500 mb-2">Data</h3>
-          <button
-            onClick={() => s.setShowPaused(!s.showPaused)}
-            className="w-full flex items-center gap-2 px-2 py-1.5 rounded-lg hover:bg-slate-800 transition-colors text-sm"
-          >
-            {s.showPaused ? <Eye size={15} /> : <EyeOff size={15} className="text-slate-500" />}
-            <span className="flex-1 text-left">Show paused friends</span>
-          </button>
-          <div className="flex items-center gap-1.5 mt-2">
+          <div className="flex items-center gap-1.5">
             <button onClick={exportJson} className="btn-ghost flex-1 justify-center"><Download size={15} /> Export</button>
             <button onClick={() => fileRef.current?.click()} className="btn-ghost flex-1 justify-center"><Upload size={15} /> Import</button>
             <input

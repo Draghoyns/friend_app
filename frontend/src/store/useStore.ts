@@ -19,7 +19,6 @@ interface AppStore {
   sidebarOpen: boolean
   theme:       'dark' | 'light'
   accentColor: string
-  showPaused:  boolean
   notificationsEnabled: boolean
   notificationHour:     number
   notificationMinute:   number
@@ -30,7 +29,6 @@ interface AppStore {
   setSidebarOpen: (v: boolean) => void
   setTheme:       (t: 'dark' | 'light') => void
   setAccentColor: (c: string) => void
-  setShowPaused:  (v: boolean) => void
   setNotificationsEnabled: (v: boolean) => void
   setNotificationTime:     (hour: number, minute: number) => void
   setNotificationWeekday:  (d: number) => void
@@ -89,7 +87,6 @@ export const useStore = create<AppStore>()(
       sidebarOpen: false,
       theme:       'dark',
       accentColor: '#38bdf8',
-      showPaused:  false,
       notificationsEnabled: false,
       notificationHour:     18,
       notificationMinute:   0,
@@ -99,7 +96,6 @@ export const useStore = create<AppStore>()(
       setSidebarOpen: v   => set({ sidebarOpen: v }),
       setTheme:       t   => set({ theme: t }),
       setAccentColor: c   => set({ accentColor: c }),
-      setShowPaused:  v   => set({ showPaused: v }),
       setNotificationsEnabled: v => set({ notificationsEnabled: v }),
       setNotificationTime: (hour, minute) => set({ notificationHour: hour, notificationMinute: minute }),
       setNotificationWeekday: d => set({ notificationWeekday: d }),
@@ -328,7 +324,7 @@ export const useStore = create<AppStore>()(
     {
       name: 'orbit-store',
       // Bump when the persisted shape changes so old phones migrate cleanly.
-      version: 4,
+      version: 6,
       migrate: (state: unknown, from: number) => {
         const s = state as { friends?: Friend[]; tags?: Tag[]; tiers?: Tier[]; kinds?: Tag[] }
         if (from < 2) {
@@ -356,6 +352,19 @@ export const useStore = create<AppStore>()(
             return rest as Friend
           })
           s.kinds = s.kinds ?? []
+        }
+        if (from < 6) {
+          // Add the built-in "date" level, unless one is already there, and
+          // clear the "date" circle an earlier build of this branch seeded
+          // if nobody ended up using it.
+          const tiers = s.tiers ?? DEFAULT_TIERS
+          const date  = DEFAULT_TIERS.find(t => t.id === 'date')!
+          s.tiers = tiers.some(t => t.id === date.id)
+            ? tiers
+            : [...tiers, date].sort((a, b) => a.intervalDays - b.intervalDays)
+          s.tags = (s.tags ?? []).filter(
+            t => t.id !== 'tag-date' || (s.friends ?? []).some(f => f.tagIds.includes(t.id)),
+          )
         }
         return s
       },

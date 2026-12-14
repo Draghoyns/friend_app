@@ -27,18 +27,18 @@ outranks an acquaintance you last saw in spring.
 - Tap anyone to open their sheet: name, friendship level, circles
 - **At a glance** — last seen · time left (or overdue by) · total meetups, over a progress bar
 - **Who reaches out** — a bar showing how the initiative splits between you two
-- **Actions** — I saw them · I called · I texted · Snooze · Pause · Edit
+- **Actions** — I saw them · I called · I texted · Snooze · Pause · Delete · Edit
 - **I called** and **I texted** log a meetup dated today in one tap, tagged as such. They open nothing outside Orbit — a second tap on the same day is ignored rather than logged twice
-- **Entry log** — every meetup concerning that friend, with date, kind, place, note, who was also there, and who made it happen (tap the badge to set or change it)
+- **Entry log** — every meetup concerning that friend, with date, kind, place, note, who was also there, and who made it happen (tap the badge to set or change it). **Edit** any entry afterwards — date, kind, place, note, initiator; a group meetup changes for everyone who was there
 
 ### Friends
-- **Friendship levels** — Inner circle (1 month) · Close friend (2 months) · Good friend (4 months) · Friendly (8 months) · Acquaintance (1 year)
+- **Friendship levels** — Date (2 weeks) · Inner circle (1 month) · Close friend (2 months) · Good friend (4 months) · Friendly (8 months) · Acquaintance (1 year)
 - **Custom rhythm** — override the level for one person ("see Marc every 45 days")
 - **Progress bar** — how far through their interval each friend is, in their level's color. Full means it's time. No labels, no grading people
 - **Circles** — free-form tags (work, climbing, school) on top of the levels; filter by several at once
 - **Search** by name or notes; press `/` to focus
 - **Filter** by friendship level and circle; sort by most overdue, A → Z, or seen recently
-- **Snooze** — 3 days, a week, 2 weeks, a month, 3 months, or until a date you pick; **pause** a friend indefinitely without deleting them
+- **Snooze** — 3 days, a week, 2 weeks, a month, 3 months, or until a date you pick; **pause** a friend indefinitely without deleting them — paused friends stay in the Friends tab, dimmed and listed last
 - **Notes** per friend — kids' names, what they're into, what to ask about next time
 
 ### Levels
@@ -59,6 +59,7 @@ outranks an acquaintance you last saw in spring.
 ### Timeline
 - Every meetup you ever logged, newest first, grouped by month
 - Filter by **kind of hangout**
+- Tap the pencil on any meetup to edit it
 - A meetup with several friends appears once, with stacked avatars and everyone's name
 
 ### Stats
@@ -80,7 +81,7 @@ outranks an acquaintance you last saw in spring.
 - **Kinds of hangout** — the same, for what a meetup was
 - **Weekly nudge** — a local notification on a chosen weekday and time, listing who is overdue
 - **Appearance** — dark / light theme, six accent presets plus a color wheel
-- **Data** — export the whole orbit as JSON, import it back; show/hide paused friends
+- **Data** — export the whole orbit as JSON, import it back
 - **Update over WiFi** — pull a new build off your Mac without a cable (see [Update over WiFi](#update-over-wifi))
 
 ---

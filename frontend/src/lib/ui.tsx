@@ -11,6 +11,8 @@ export interface UiActions {
   openNew:    (draft?: Partial<FriendCreate>) => void
   /** Log a meetup, optionally pre-attended by these friends. */
   openLog:    (f?: Friend) => void
+  /** Edit an already-logged meetup. A group meetup changes for everyone present. */
+  openEditMeetup: (f: Friend, meetupId: number) => void
   openImport: () => void
 }
 

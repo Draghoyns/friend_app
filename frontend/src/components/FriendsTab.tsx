@@ -10,7 +10,7 @@ import TagChip from './TagChip'
 type Sort = 'urgency' | 'name' | 'recent'
 
 export default function FriendsTab() {
-  const { friends, tiers, tags, showPaused } = useStore()
+  const { friends, tiers, tags } = useStore()
   const ui = useUi()
   const [query, setQuery]   = useState('')
   const [sort, setSort]     = useState<Sort>('urgency')
@@ -20,7 +20,6 @@ export default function FriendsTab() {
   const list = useMemo(() => {
     const q = query.trim().toLowerCase()
     const filtered = friends.filter(f => {
-      if (!showPaused && f.paused) return false
       if (tierFilter && f.tierId !== tierFilter) return false
       // Several circles selected = friends in all of them, not any.
       if (tagFilter.length && !tagFilter.every(t => f.tagIds.includes(t))) return false
@@ -31,8 +30,11 @@ export default function FriendsTab() {
     if (sort === 'name')        sorted.sort((a, b) => a.name.localeCompare(b.name))
     else if (sort === 'recent') sorted.sort((a, b) => daysSinceSeen(a) - daysSinceSeen(b))
     else                        sorted.sort((a, b) => urgency(b, tiers) - urgency(a, tiers))
+    // A paused friend's clock is stopped for suggestions, so they sit below
+    // everyone still in play instead of topping the "most overdue" list.
+    if (sort === 'urgency') sorted.sort((a, b) => Number(!!a.paused) - Number(!!b.paused))
     return sorted
-  }, [friends, tiers, query, sort, tierFilter, tagFilter, showPaused])
+  }, [friends, tiers, query, sort, tierFilter, tagFilter])
 
   const overdue = friends.filter(f => isEligible(f) && isOverdue(f, tiers)).length
 

@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { History, MapPin, Users } from 'lucide-react'
+import { History, MapPin, Pencil, Users } from 'lucide-react'
 import { useStore } from '@/store/useStore'
 import { useUi } from '@/lib/ui'
 import { humanAgo, parseLocalDate } from '@/lib/dates'
@@ -94,6 +94,14 @@ export default function TimelineTab() {
                       {present.map(f => f.name).join(', ')}
                     </span>
                     <span className="text-[11px] text-slate-500 shrink-0">{humanAgo(meetup.date)}</span>
+                    <button
+                      onClick={() => ui.openEditMeetup(present[0]!, meetup.id)}
+                      className="ml-auto p-1 -m-1 text-slate-500 hover:text-slate-200 transition-colors shrink-0"
+                      title="Edit this meetup"
+                      aria-label="Edit this meetup"
+                    >
+                      <Pencil size={13} />
+                    </button>
                   </div>
                   <div className="text-[11px] text-slate-400 flex items-center gap-2 mt-0.5 flex-wrap">
                     <span>{meetup.date}</span>

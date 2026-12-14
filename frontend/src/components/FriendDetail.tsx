@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import {
-  ArrowLeftRight, CalendarCheck, MapPin, MessageSquare, Pencil, PauseCircle, Phone, PlayCircle, Users, X,
+  ArrowLeftRight, CalendarCheck, MapPin, MessageSquare, Pencil, PauseCircle, Phone, PlayCircle, Trash2, Users, X,
 } from 'lucide-react'
 import type { Friend, Initiator } from '@/types'
 import { useStore } from '@/store/useStore'
@@ -19,11 +19,13 @@ interface Props {
   onClose: () => void
   onEdit:  (f: Friend) => void
   onLog:   (f: Friend) => void
+  onEditMeetup: (f: Friend, meetupId: number) => void
 }
 
-export default function FriendDetail({ friend, onClose, onEdit, onLog }: Props) {
-  const { friends, tiers, tags, kinds, logTouch, updateFriend, updateMeetup, deleteMeetup } = useStore()
+export default function FriendDetail({ friend, onClose, onEdit, onLog, onEditMeetup }: Props) {
+  const { friends, tiers, tags, kinds, logTouch, updateFriend, deleteFriend, updateMeetup, deleteMeetup } = useStore()
   const [confirmDelete, setConfirmDelete] = useState<number | null>(null)
+  const [confirmRemove, setConfirmRemove] = useState(false)
 
   const tier     = tierOf(friend, tiers)
   const progress = progressOf(friend, tiers)
@@ -122,6 +124,22 @@ export default function FriendDetail({ friend, onClose, onEdit, onLog }: Props) 
           <button onClick={() => updateFriend(friend.id, { paused: !friend.paused })} className="btn-ghost">
             {friend.paused ? <><PlayCircle size={15} /> Resume</> : <><PauseCircle size={15} /> Pause</>}
           </button>
+          {confirmRemove ? (
+            <>
+              <button
+                onClick={() => { deleteFriend(friend.id); onClose() }}
+                className="btn-danger"
+                title="Removes them and their log from Orbit"
+              >
+                <Trash2 size={15} /> Delete {friend.name.split(' ')[0]}
+              </button>
+              <button onClick={() => setConfirmRemove(false)} className="btn-ghost">Cancel</button>
+            </>
+          ) : (
+            <button onClick={() => setConfirmRemove(true)} className="btn-ghost !text-rose-400">
+              <Trash2 size={15} /> Delete
+            </button>
+          )}
         </div>
 
         {friend.notes && (
@@ -186,12 +204,24 @@ export default function FriendDetail({ friend, onClose, onEdit, onLog }: Props) 
                         {co.length ? 'Delete for all' : 'Delete'}
                       </button>
                     ) : (
-                      <button
-                        onClick={() => setConfirmDelete(m.id)}
-                        className="text-slate-600 hover:text-rose-400 transition-colors shrink-0"
-                      >
-                        <X size={13} />
-                      </button>
+                      <div className="flex items-center gap-1 shrink-0">
+                        <button
+                          onClick={() => onEditMeetup(friend, m.id)}
+                          className="p-1.5 text-slate-500 hover:text-slate-200 transition-colors"
+                          title="Edit this entry"
+                          aria-label="Edit this entry"
+                        >
+                          <Pencil size={13} />
+                        </button>
+                        <button
+                          onClick={() => setConfirmDelete(m.id)}
+                          className="p-1.5 text-slate-600 hover:text-rose-400 transition-colors"
+                          title="Delete this entry"
+                          aria-label="Delete this entry"
+                        >
+                          <X size={13} />
+                        </button>
+                      </div>
                     )}
                   </div>
                 </div>

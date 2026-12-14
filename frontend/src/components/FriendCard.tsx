@@ -21,7 +21,7 @@ export default function FriendCard({ friend, tiers, tags, onOpen, onLog }: Props
   const seen     = lastSeen(friend)
 
   return (
-    <div className="card p-3 flex items-center gap-3 hover:bg-slate-800/60 transition-colors">
+    <div className={`card p-3 flex items-center gap-3 hover:bg-slate-800/60 transition-colors ${friend.paused ? 'opacity-60' : ''}`}>
       <button onClick={() => onOpen(friend)} className="flex items-center gap-3 flex-1 min-w-0 text-left">
         <Avatar name={friend.name} />
         <div className="min-w-0 flex-1">
